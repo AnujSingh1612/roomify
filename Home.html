@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel | Roomify</title>
+  <link rel="stylesheet" href="Room.css">
+  <style>
+    /* Popup Modal Styling */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+    }
+
+    .modal-content {
+      background: #fff;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 60%;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .close {
+      color: #333;
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="room-section">
+    <h1>Hotels</h1>
+    <hr class="divider">
+
+    <div class="room-grid">
+      <!-- hotel 1 -->
+      <div class="hotel-card">
+        <img src="hotel1.jpg">
+        <h3><a href="Room.html">The Lalit</a></h3>
+        <a href="#" onclick="openModal('lalit')">Read More →</a>
+      </div>
+
+      <!-- hotel 2 -->
+      <div class="hotel-card">
+        <img src="hotel2.jpg">
+        <h3><a href="Room.html">The Taj Mahal Palace</a></h3>
+        <a href="#" onclick="openModal('taj')">Read More →</a>
+      </div>
+
+      <!-- hotel 3 -->
+      <div class="hotel-card">
+        <img src="hotel3.jpg">
+        <h3><a href="Room.html">Mursalitsa</a></h3>
+        <a href="#" onclick="openModal('mursalitsa')">Read More →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="hotelModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="hotelName"></h2>
+      <p id="hotelDescription"></p>
+    </div>
+  </div>
+
+  <script>
+    const hotelData = {
+      lalit: {
+        name: "The Lalit",
+        desc: "Located in the heart of New Delhi, The Lalit offers luxury rooms, fine dining, spa services, and modern amenities for a memorable stay."
+      },
+      taj: {
+        name: "The Taj Mahal Palace",
+        desc: "An iconic luxury hotel in Mumbai overlooking the Gateway of India, known for its royal architecture, world-class service, and heritage charm."
+      },
+      mursalitsa: {
+        name: "Mursalitsa",
+        desc: "Situated in a serene mountain location, Mursalitsa offers cozy rooms, stunning views, and a perfect escape into nature’s beauty."
+      }
+    };
+
+    function openModal(hotel) {
+      document.getElementById("hotelName").innerText = hotelData[hotel].name;
+      document.getElementById("hotelDescription").innerText = hotelData[hotel].desc;
+      document.getElementById("hotelModal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("hotelModal").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      if (event.target == document.getElementById("hotelModal")) {
+        closeModal();
+      }
+    };
+  </script>
+
+</body>
+</html>

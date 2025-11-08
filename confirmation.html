@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Successful | Roomify</title>
+    <style>
+        body {
+            background-image: url("BOOKING PAGE.jpg");
+            background-size: cover;
+            background-position: center;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .success-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px 60px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 550px;
+        }
+        h1 {
+            color: #2ecc71;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        .details {
+            text-align: left;
+            margin-bottom: 25px;
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .details strong {
+            color: #ff7b00;
+        }
+        .home-btn {
+            display: inline-block;
+            background-color: #ff7b00;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+        .home-btn:hover {
+            background-color: #e66900;
+        }
+        .checkmark {
+            font-size: 70px;
+            color: #2ecc71;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="success-container">
+        <div class="checkmark">✔</div>
+        <h1>Booking Successfully Done!</h1>
+        <p>Thank you for choosing <strong>Roomify</strong>. Your stay has been booked successfully.</p>
+
+        <div class="details" id="bookingDetails"></div>
+
+        <a href="index.html" class="home-btn">Back to Home</a>
+    </div>
+
+    <script>
+        // Load and display booking details
+        const booking = JSON.parse(localStorage.getItem("bookingDetails"));
+
+        if (booking) {
+            document.getElementById("bookingDetails").innerHTML = `
+                <p><strong>Name:</strong> ${booking.name}</p>
+                <p><strong>Email:</strong> ${booking.email}</p>
+                <p><strong>Room Type:</strong> ${booking.room}</p>
+                <p><strong>Guests:</strong> ${booking.guests}</p>
+                <p><strong>Check-in:</strong> ${booking.checkin}</p>
+                <p><strong>Check-out:</strong> ${booking.checkout}</p>
+                <p><strong>Special Requests:</strong> ${booking.requests || "None"}</p>
+            `;
+        } else {
+            document.getElementById("bookingDetails").innerHTML = "<p>No booking data found.</p>";
+        }
+    </script>
+
+</body>
+</html>

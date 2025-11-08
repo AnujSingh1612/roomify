@@ -1,0 +1,78 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fff;
+    color: #222;
+}
+
+.room-section {
+    padding: 60px 80px;
+    text-align: center;
+}
+
+.room-section h1 {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.divider {
+    width: 60px;
+    height: 2px;
+    margin: 0 auto 40px;
+    background-color: #ccc;
+    border: none;
+}
+
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.room-card {
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: left;
+    overflow: hidden;
+}
+
+.room-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.room-card h3 {
+    font-size: 20px;
+    text-transform: uppercase;
+    margin: 16px;
+}
+
+.room-card p {
+    font-size: 14px;
+    color: #555;
+    margin: 0 16px 16px;
+}
+
+.room-card a {
+    display: block;
+    margin: 0 16px 16px;
+    text-decoration: none;
+    font-weight: 500;
+    color: #f7941d;
+}
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.hotel-card img {
+    width: 100%;
+    height: 250px; /* adjust as you like */
+    object-fit: cover; /* keeps aspect ratio while filling box */
+    border-radius: 12px; /* rounded corners */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
